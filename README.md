@@ -2,7 +2,7 @@
 
 Your Chrome bookmarks as a board on the new tab page. Spaces down the side, stacks of links across, and you can drag anything anywhere.
 
-**[Get it free on the Chrome Web Store](https://chromewebstore.google.com/detail/bgcedhchngcopaefchpkbhioagknnpma?utm_source=github&utm_medium=readme&utm_campaign=oss)** or, for Microsoft Edge, **[in Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/icenelakibdllofkjdanpogkiddhkmdp)** &nbsp; Website and guides: **[getstackboard.com](https://getstackboard.com)**
+**[Get it free on the Chrome Web Store](https://chromewebstore.google.com/detail/bgcedhchngcopaefchpkbhioagknnpma?utm_source=github&utm_medium=readme&utm_campaign=oss)** or, for Microsoft Edge, **[in Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/icenelakibdllofkjdanpogkiddhkmdp)** or, for Firefox 140 and newer, **[on Firefox Add-ons](https://addons.mozilla.org/firefox/addon/stackboard/)** &nbsp; Website and guides: **[getstackboard.com](https://getstackboard.com)**
 
 ![A Stackboard board in Catppuccin Mocha over a dusk wallpaper: a Work space with Daily, Design, Dashboards and Docs stacks](docs/mocha.png)
 
