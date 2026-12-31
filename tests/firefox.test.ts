@@ -68,6 +68,14 @@ if (!existsSync('dist-firefox/manifest.json')) {
   const code = assets.map((f) => readFileSync(`dist-firefox/assets/${f}`, 'utf8')).join('\n')
   eq('package: no remote script tags', /<script[^>]+src=["']https?:/i.test(readFileSync('dist-firefox/newtab.html', 'utf8') + readFileSync('dist-firefox/popup.html', 'utf8')), false)
   eq('package: no eval or new Function in our chunks', assets.filter((f) => !f.startsWith('emoji-picker-react')).filter((f) => /\beval\(|new Function\(/.test(readFileSync(`dist-firefox/assets/${f}`, 'utf8'))), [])
+  // Firefox looks up the site of every link on a page that is not https, add-on pages included, so without
+  // this tag each new tab hands the list of the person's bookmarks to their DNS server.
+  const pages = readdirSync('dist-firefox').filter((f) => f.endsWith('.html')).sort()
+  eq('package: no page looks up the links on it', [pages, pages.filter((f) => {
+    const html = readFileSync(`dist-firefox/${f}`, 'utf8').replace(/<!--[\s\S]*?-->/g, '')
+    const tag = html.search(/<meta http-equiv="x-dns-prefetch-control" content="off"/)
+    return tag < 0 || tag > html.search(/<(script|link|body)\b/)
+  })], [['newtab.html', 'popup.html', 'race.html'], []])
   eq('package: the locale rewrite ran', JSON.parse(readFileSync('dist-firefox/_locales/en/messages.json', 'utf8')).extName.message, 'Stackboard: Bookmark Manager & New Tab')
   eq('package: code size sanity (bundle present)', code.length > 100_000, true)
 }
